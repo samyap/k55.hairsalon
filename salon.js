@@ -89,6 +89,7 @@ function setLang(l) {
   $$('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === l); });
   $('#hero').setAttribute('aria-label', L(['Stop motion: a young woman has her long black hair cut, curled and coloured, then shows more looks', 'Stop motion: rambut panjang seorang wanita muda digunting, dikeriting dan diwarnakan, kemudian ditunjukkan gaya lain', '定格动画：一位女生的黑长发被剪短、卷烫、染色，再展示更多发型']));
   $('#visitC').setAttribute('aria-label', L(['The model at each step of the visit', 'Model pada setiap langkah lawatan', '模特展示每个步骤']));
+  $('#telWa').href = wa(L(['Hi, I have a question about K55° Salon.', 'Hi, saya ada soalan tentang K55° Salon.', '你好，我想咨询 K55° Salon。']));
   showLook(); pauseText(); checkDay();
 }
 $$('.lang button').forEach(function (b) { b.onclick = function () { setLang(b.dataset.l); }; });
