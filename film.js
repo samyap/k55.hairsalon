@@ -1,4 +1,4 @@
-/* Stop motion with photographs: 19 stills of one (AI-made) model, shown 8 ticks a second. Each still is held for a few ticks
+/* Stop motion with photographs: 26 stills of one (AI-made) model, shown 8 ticks a second. Each still is held for a few ticks
    and is nudged and re-lit a little on every second tick, like a real camera and lamp between two pictures.
    Film.play(canvas, script)  plays a script again and again;  o.once(script) plays one and stops on its last picture;
    o.at(0..1) shows a place in the script (scrolling). A script is a list of [photo, ticks, zoom, x, y]. */
