@@ -4,23 +4,24 @@
 <meta charset="UTF-8">
 <script>if(/[?&]d=/.test(location.search))document.documentElement.classList.add("mz-wait")</script><style>.mz-wait body{opacity:0}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hasami Hair Salon | Hair Salon in Cheras: Haircut, Colour, Perm & Rebonding</title>
-<meta name="description" content="Hair salon website: haircut, hair colour, perm, rebonding, keratin and scalp treatment. For hair salons, hairdressers and barbers in Malaysia. Try a new look on the page, then book on WhatsApp.">
+<title>K55° Salon | Korean-style Hair Salon in Cheras: Haircut, Colour, Perm</title>
+<meta name="description" content="Korean-style hair salon website: haircut, hair colour, perm, rebonding, keratin and scalp treatment. For hair salons, hairdressers and barbers in Malaysia. Try a new look on the page, then book on WhatsApp.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#a9d3cc">
-<meta property="og:title" content="Hasami Hair Salon">
+<meta name="theme-color" content="#cdd9cf">
+<meta property="og:title" content="K55° Salon">
 <meta property="og:description" content="Haircut, colour, perm and treatment. Try a new look, then book on WhatsApp.">
 <meta property="og:image" content="https://samyap.github.io/hasami.hairsalon/assets/og.jpg">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/dela.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/head-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="photos/long.webp" as="image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#top"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="#2b1b2e" d="M23 26 41 3l3 2-16 25zM25 26 7 3 4 5l16 25z"/><path fill="#e5482d" fill-rule="evenodd" d="M13 28a9 9 0 1 0 0 18 9 9 0 0 0 0-18m0 5a4 4 0 1 1 0 8 4 4 0 0 1 0-8M35 28a9 9 0 1 0 0 18 9 9 0 0 0 0-18m0 5a4 4 0 1 1 0 8 4 4 0 0 1 0-8"/></svg><span class="lname">Hasami Hair Salon</span></a>
+    <a class="logo" href="#top"><span class="lname">K55° Salon</span></a>
     <nav class="links" aria-label="Main">
       <a href="#services" data-en="Services" data-ms="Servis" data-zh="服务价目"></a>
       <a href="#look" data-en="Try a look" data-ms="Cuba gaya" data-zh="试发型"></a>
@@ -34,20 +35,18 @@
 
 <main id="top">
 <section class="hero">
-  <div class="wrap">
-    <div class="hcopy">
-      <h1 id="h1" data-en="Good hair, cut by hand." data-ms="Rambut kemas, digunting rapi." data-zh="好发型，一刀一刀剪。"></h1>
-      <p data-en="Cuts, colour and perms in Cheras. Sit down with a photo or just an idea, and we'll work it out together before the first snip." data-ms="Potongan, warna dan perm di Cheras. Datang dengan gambar atau idea sahaja, kita bincang dulu sebelum mula menggunting." data-zh="位于 Cheras 的剪发、染发和烫发沙龙。带一张照片，或者只有一个想法都可以，我们先聊清楚，再下第一刀。"></p>
-      <div class="cta"><a class="btn" href="#book" data-en="Book a seat" data-ms="Tempah tempat" data-zh="预约座位"></a><a class="btn line" href="#look" data-en="Try a new look" data-ms="Cuba gaya baru" data-zh="试试新发型"></a></div>
-    </div>
-    <div class="hfig"><canvas id="hero" role="img" width="600" height="740"></canvas>
-      <button class="pause" id="pause" type="button"></button></div>
+  <div class="shot hfig"><canvas id="hero" role="img"></canvas></div>
+  <div class="wrap hcopy">
+    <h1 id="h1" data-en="Sit down. Look new." data-ms="Duduk. Bangun gaya baru." data-zh="坐下来，<br>换个新的你。"></h1>
+    <p data-en="Korean-style cuts, colour and perms in Cheras. Bring a photo or just an idea, and we'll plan it together before the first snip." data-ms="Potongan, warna dan perm gaya Korea di Cheras. Bawa gambar atau idea sahaja, kita rancang bersama sebelum mula menggunting." data-zh="位于 Cheras 的韩系剪发、染发和烫发沙龙。带一张照片，或者只有一个想法都可以，我们先一起规划，再下第一刀。"></p>
+    <div class="cta"><a class="btn" href="#book" data-en="Book a seat" data-ms="Tempah tempat" data-zh="预约座位"></a><a class="btn line" href="#look" data-en="See her other looks" data-ms="Lihat gaya lain" data-zh="看看其他发型"></a></div>
   </div>
+  <button class="pause" id="pause" type="button"></button>
 </section>
 
 <section class="sheet white" id="services">
   <div class="wrap svc">
-    <div class="tray"><canvas id="tool" width="400" height="400" aria-hidden="true"></canvas></div>
+    <div class="shot tray"><canvas id="tool" aria-hidden="true"></canvas></div>
     <div>
       <h2 data-en="Services and prices" data-ms="Servis dan harga" data-zh="服务与价格"></h2>
       <p class="sub" data-en="Long or thick hair can cost a little more. We tell you the full price before we start." data-ms="Rambut panjang atau tebal mungkin lebih sedikit. Kami beritahu harga penuh sebelum mula." data-zh="长发或发量多可能会多一点。开始之前，我们会先告诉您总价。"></p>
@@ -56,15 +55,15 @@
   </div>
 </section>
 
-<section class="sheet teal" id="look">
+<section class="sheet pinkbg" id="look">
   <div class="wrap maker">
-    <div class="mfig"><canvas id="maker" role="img" width="600" height="740"></canvas></div>
-    <form id="lookF">
-      <h2 data-en="Try it on paper first" data-ms="Cuba di atas kertas dulu" data-zh="先在纸上试一试"></h2>
-      <p class="sub" data-en="Pick a cut, a texture and a colour. Send us the result and we'll tell you if it suits your hair." data-ms="Pilih potongan, tekstur dan warna. Hantar kepada kami dan kami beritahu sama ada sesuai dengan rambut anda." data-zh="选长度、卷度和颜色，把结果发给我们，我们会告诉您适不适合您的发质。"></p>
-      <div id="opts"></div>
-      <div class="result" aria-live="polite"><div><b id="lookT"></b><span id="lookP"></span></div><a class="btn" id="lookWa" target="_blank" rel="noopener" data-en="Send this look on WhatsApp" data-ms="Hantar gaya ini di WhatsApp" data-zh="WhatsApp 发送这个发型"></a></div>
-    </form>
+    <div class="shot mfig"><canvas id="maker" role="img"></canvas></div>
+    <div>
+      <h2 data-en="One model, eight looks" data-ms="Seorang model, lapan gaya" data-zh="同一位模特，八种发型"></h2>
+      <p class="sub" data-en="Tap a look and watch her change. Send us the one you like and we'll tell you if it suits your hair." data-ms="Tekan satu gaya dan lihat dia berubah. Hantar gaya yang anda suka, kami beritahu sama ada sesuai dengan rambut anda." data-zh="点一个发型，看她怎样变身。把喜欢的发给我们，我们会告诉您适不适合您的发质。"></p>
+      <div id="looks" role="group"></div>
+      <div class="result" aria-live="polite"><div><b id="lookT"></b><span id="lookD"></span><span id="lookP"></span></div><a class="btn" id="lookWa" target="_blank" rel="noopener" data-en="Ask for this look" data-ms="Tanya gaya ini" data-zh="咨询这个发型"></a></div>
+    </div>
   </div>
 </section>
 
@@ -79,7 +78,7 @@
         <li><b data-en="Dry, and learn the trick" data-ms="Kering, dan belajar caranya" data-zh="吹干，顺便学会打理"></b><span data-en="We show you how to get the same shape at home." data-ms="Kami tunjukkan cara dapatkan bentuk yang sama di rumah." data-zh="我们教您在家怎样吹出同样的造型。"></span></li>
       </ol>
     </div>
-    <canvas id="visitC" role="img" width="600" height="740"></canvas>
+    <div class="shot vfig"><canvas id="visitC" role="img"></canvas></div>
   </div></div>
 </section>
 
@@ -118,19 +117,20 @@
 </section>
 </main>
 
-<footer><div class="wrap"><span>© <span id="yr"></span> Hasami Hair Salon</span><span class="demo" data-en="Sample website. Prices, address and hours are examples." data-ms="Laman web contoh. Harga, alamat dan waktu adalah contoh sahaja." data-zh="样板网站，价格、地址和时间仅供参考。"></span><span><span data-en="Website by" data-ms="Laman web oleh" data-zh="网站制作："></span> <a href="https://midzone.lifestyle/" target="_blank" rel="noopener">Midzone Lifestyle</a></span></div></footer>
+<footer><div class="wrap"><span>© <span id="yr"></span> K55° Salon</span><span class="demo" data-en="Sample website. The model photos are made with AI; prices, address and hours are examples." data-ms="Laman web contoh. Gambar model dibuat dengan AI; harga, alamat dan waktu adalah contoh sahaja." data-zh="样板网站。模特照片由 AI 生成，价格、地址和时间仅供参考。"></span><span><span data-en="Website by" data-ms="Laman web oleh" data-zh="网站制作："></span> <a href="https://midzone.lifestyle/" target="_blank" rel="noopener">Midzone Lifestyle</a></span></div></footer>
 
-<script src="paper.js?v=1"></script>
-<script src="salon.js?v=1"></script>
+<script src="film.js?v=2"></script>
+<script src="salon.js?v=2"></script>
 <script>
 /* Midzone demo personaliser settings: open with ?d=<demo code> to show one prospect's details (see personalize.js) */
 window.MZ_DEMO = {
   api: ["https://go.midzone.lifestyle/api/public/demo", "https://midzone-backoffice.pages.dev/api/public/demo"],
-  brands: ["Hasami Hair Salon", "Hasami"],
+  brands: ["K55° Salon", "K55°"],
   areaWords: ["Cheras"],
   logoText: "header .lname",
   address: "#find .addr",
   phone: "#find .tel",
+  bgPhotos: ".shot",
   langButtons: '.lang button[data-l="{l}"]'
 };
 </script>

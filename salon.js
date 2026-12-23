@@ -19,56 +19,53 @@ var SERVICES = [
 $('#list').innerHTML = SERVICES.map(function (s) { var p = typeof s[4] === 'string' ? [s[4], s[4], s[4]] : s[4]; return '<li data-tool="' + s[0] + '"><b' + tr(s[1]) + '></b><span class="p"' + tr(p) + '></span><span' + tr(s[2]) + '></span><span class="t"' + tr([s[3] + ' min', s[3] + ' minit', s[3] + ' 分钟']) + '></span></li>'; }).join('');
 $('#svcSel').innerHTML = SERVICES.map(function (s) { return '<option value="' + esc(s[1][0]) + '"' + tr(s[1]) + '></option>'; }).join('');
 
-// look maker: value, label, extra price
-var OPTS = {
-  cut: [['Length', 'Panjang', '长度'], [['pixie', ['Pixie', 'Pixie', '精灵短发']], ['bob', ['Bob', 'Bob', '波波头']], ['lob', ['Shoulder', 'Paras bahu', '齐肩']], ['long', ['Long', 'Panjang', '长发']]]],
-  fringe: [['Fringe', 'Jambul', '刘海'], [['none', ['None', 'Tiada', '无刘海']], ['light', ['Light', 'Nipis', '空气刘海']], ['full', ['Full', 'Penuh', '齐刘海']]]],
-  wave: [['Texture', 'Tekstur', '卷度'], [['straight', ['Straight', 'Lurus', '直发']], ['wave', ['Soft wave', 'Ombak lembut', '微卷'], 220], ['curl', ['Curly', 'Keriting', '卷发'], 220]]],
-  color: [['Colour', 'Warna', '颜色'], [['black', ['Natural black', 'Hitam asli', '自然黑']], ['choco', ['Chocolate', 'Coklat', '巧克力棕'], 180], ['ash', ['Ash beige', 'Ash beige', '灰米色'], 180], ['copper', ['Copper', 'Tembaga', '铜橘色'], 180], ['rose', ['Rose', 'Ros', '玫瑰粉'], 180], ['blue', ['Midnight blue', 'Biru gelap', '午夜蓝'], 180]]]
+// what she plays: [photo, ticks, zoom, x, y]
+var TOOL = {
+  cut: [['snip-r', 4], ['half', 5], ['snip-l', 5], ['bob', 6]], men: [['snip-l', 5, 2.1, .2, .57], ['snip-r', 5, 2.1, .85, .5]], kids: [['snip-r', 5, 2.4, .85, .5], ['half', 5, 2.1, .85, .55]],
+  color: [['bob', 4], ['colour', 7], ['milktea', 6], ['wink', 4]], perm: [['rollers', 5], ['rollers2', 5], ['rollers', 4], ['copper', 8]],
+  straight: [['wave', 5], ['dryer', 5], ['long', 6], ['blink', 2], ['long', 4]], treat: [['long', 7, 1.9, .34, .8], ['hime', 7, 1.9, .66, .8]], wash: [['wash', 7], ['dryer', 7], ['bob', 5]]
 };
-var pick = { cut: 'lob', fringe: 'light', wave: 'wave', color: 'choco' };
-$('#opts').innerHTML = Object.keys(OPTS).map(function (k) {
-  return '<fieldset><legend' + tr(OPTS[k][0]) + '></legend><div class="opt">' + OPTS[k][1].map(function (o) { return '<label><input type="radio" name="' + k + '" value="' + o[0] + '"' + (pick[k] === o[0] ? ' checked' : '') + '><span>' + (k === 'color' ? '<em style="background:' + Paper.colors[o[0]][1] + '"></em>' : '') + '<i style="font-style:normal"' + tr(o[1]) + '></i></span></label>'; }).join('') + '</div></fieldset>';
-}).join('');
+var FILM = [['long', 6], ['blink', 1], ['long', 3], ['talk', 6], ['long', 2], ['snip-r', 5], ['half', 6], ['snip-l', 6], ['bob', 7], ['rollers', 5], ['rollers2', 4], ['rollers', 3], ['dryer', 7], ['bob', 2], ['colour', 7], ['milktea', 6], ['wink', 4], ['milktea', 3],
+  ['pixie', 4], ['layer', 4], ['copper', 4], ['wave', 4], ['hime', 5]];
+var VISIT = [['long', 5], ['talk', 9], ['long', 4], ['talk', 6], ['wash', 24], ['long', 2], ['snip-r', 7], ['half', 7], ['snip-l', 8], ['dryer', 14], ['bob', 10]];   // 24 ticks a step
 
-var hero = Paper.hero($('#hero')), tool = Paper.tool($('#tool'), 'cut'), maker = Paper.maker($('#maker'), pick), visit = Paper.visit($('#visitC'));
+// looks: photo, name, how, price, film that leads to it
+var LOOKS = [
+  ['long', ['Long and straight', 'Panjang lurus', '黑长直'], ['Trim, light fringe and a gloss treatment', 'Trim, jambul nipis dan rawatan kilat', '修剪、空气刘海、光泽护理'], 188, [['dryer', 4], ['blink', 2]]],
+  ['hime', ['Hime cut', 'Potongan hime', '公主切'], ['Full fringe, cheek-length sides, blue-black', 'Jambul penuh, sisi paras pipi, biru kehitaman', '齐刘海、脸侧短发、蓝黑色'], 248, [['snip-r', 4], ['colour', 4]]],
+  ['bob', ['Clean bob', 'Bob kemas', '利落波波头'], ['One-length cut and blow-dry', 'Potongan sama paras dan blow', '齐长剪发加吹整'], 68, [['snip-r', 4], ['half', 4], ['snip-l', 4]]],
+  ['pixie', ['Soft pixie', 'Pixie lembut', '柔软短发'], ['Short cut in dark chocolate', 'Potongan pendek, coklat gelap', '短发配深巧克力色'], 248, [['snip-r', 3], ['snip-l', 4], ['colour', 4]]],
+  ['milktea', ['Milk tea bob', 'Bob milk tea', '奶茶色波波头'], ['C-curl bob, bleach and ash beige colour', 'Bob C-curl, bleach dan warna ash beige', 'C 卷波波头，漂发加灰米色'], 398, [['colour', 5], ['dryer', 4], ['wink', 4]]],
+  ['layer', ['Layered flick', 'Layer melentik', '外翘层次'], ['Shoulder-length layers, warm chocolate', 'Layer paras bahu, coklat hangat', '齐肩层次，暖巧克力色'], 248, [['snip-r', 4], ['colour', 4], ['dryer', 4]]],
+  ['wave', ['Big S-waves', 'Ombak S besar', '大波浪'], ['Long digital perm in rose brown', 'Digital perm panjang, coklat ros', '长发热烫，玫瑰棕'], 458, [['rollers', 4], ['rollers2', 4], ['dryer', 4]]],
+  ['copper', ['Hippie perm', 'Hippie perm', '嬉皮卷'], ['Small curls in bright copper', 'Keriting halus, warna tembaga terang', '小卷配亮铜橘色'], 458, [['colour', 4], ['rollers', 4], ['rollers2', 4]]]
+];
+var cur = LOOKS[4];
+$('#looks').innerHTML = LOOKS.map(function (l) { return '<button type="button" data-k="' + l[0] + '"><span class="th"><img src="photos/' + l[0] + '.webp" alt="" loading="lazy" width="960" height="1116" data-mz-nowm></span><i' + tr(l[1]) + '></i></button>'; }).join('');
+
+var hero = Film.play($('#hero'), Film.still ? [['milktea', 1]] : FILM), tool = Film.play($('#tool'), TOOL.cut), maker = Film.play($('#maker'), [['milktea', 14], ['wink', 3]]), visit = Film.play($('#visitC'), VISIT);
 
 function wa(t) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t); }
 function showLook() {
-  var sum = 68, names = {}; Object.keys(OPTS).forEach(function (k) { var o = OPTS[k][1].find(function (x) { return x[0] === pick[k]; }); sum += o[2] || 0; names[k] = L(o[1]); });
-  var parts = [names.cut, names.wave, names.color, pick.fringe === 'none' ? L(['no fringe', 'tiada jambul', '无刘海']) : lang === 'zh' ? names.fringe : lang === 'ms' ? 'jambul ' + names.fringe.toLowerCase() : names.fringe.toLowerCase() + ' fringe'];
-  var t = parts.map(function (x, i) { return i && lang !== 'zh' ? x.toLowerCase() : x; }).join(lang === 'zh' ? '、' : ', ');
-  $('#lookT').textContent = t; $('#lookP').textContent = L(['About RM' + sum + ' with the cut', 'Lebih kurang RM' + sum + ' termasuk potongan', '连剪发大约 RM' + sum]);
-  $('#lookWa').href = wa(L(['Hi, I tried a look on your website: ' + t + '. Would it suit my hair?', 'Hi, saya cuba gaya di laman web anda: ' + t + '. Sesuai tak dengan rambut saya?', '你好，我在网站上试了一个发型：' + t + '。适合我的发质吗？']));
-  $('#maker').setAttribute('aria-label', L(['Paper model with this look: ', 'Model kertas dengan gaya ini: ', '纸模特的发型：']) + t);
+  var t = L(cur[1]); $('#lookT').textContent = t; $('#lookD').textContent = L(cur[2]); $('#lookP').textContent = L(['About RM' + cur[3], 'Lebih kurang RM' + cur[3], '大约 RM' + cur[3]]);
+  $$('#looks button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.k === cur[0]); });
+  $('#lookWa').href = wa(L(['Hi, I like the "' + t + '" look on your website. Would it suit my hair?', 'Hi, saya suka gaya "' + t + '" di laman web anda. Sesuai tak dengan rambut saya?', '你好，我喜欢网站上的“' + t + '”发型。适合我的发质吗？']));
+  $('#maker').setAttribute('aria-label', L(['The model with this look: ', 'Model dengan gaya ini: ', '模特的发型：']) + t);
 }
-$('#lookF').addEventListener('change', function (e) { pick[e.target.name] = e.target.value; maker.set(pick, e.target.name); showLook(); });
-$('#lookF').addEventListener('submit', function (e) { e.preventDefault(); });
+$$('#looks button').forEach(function (b) { b.onclick = function () { cur = LOOKS.find(function (l) { return l[0] === b.dataset.k; }); maker.once(cur[4].concat([[cur[0], 1]])); showLook(); }; });
 
 // price list: the tray shows the tool of the row you point at, 
-var rows = $$('#list li'), useRow = function (li) { rows.forEach(function (x) { x.classList.toggle('on', x === li); }); tool.set(li.dataset.tool); };
+var rows = $$('#list li'), useRow = function (li) { if (li.classList.contains('on')) return; rows.forEach(function (x) { x.classList.toggle('on', x === li); }); tool.play(TOOL[li.dataset.tool]); };
 rows.forEach(function (li) { li.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') useRow(li); }); }); useRow(rows[0]);
-if (innerWidth <= 820 && !Paper.still) { var ri = 0; setInterval(function () { if (!Paper.paused && tool.on) { ri = (ri + 1) % rows.length; useRow(rows[ri]); } }, 2600); }   // phone: the tools take turns
+if (innerWidth <= 820 && !Film.still) { var ri = 0; setInterval(function () { if (!Film.paused && tool.on) { ri = (ri + 1) % rows.length; useRow(rows[ri]); } }, 2600); }   // phone: the tools take turns
 
 // scrolling turns the film
 var film = $('.film'), steps = $$('#steps li');
-if (Paper.still) { document.documentElement.classList.add('nofilm'); visit.at(3.9); }
-else { var onS = function () { var r = film.getBoundingClientRect(), t = -r.top / (r.height - innerHeight) * 4; visit.at(t); var i = Math.max(0, Math.min(3, Math.floor(t))); steps.forEach(function (s, j) { s.classList.toggle('on', i === j); }); }; addEventListener('scroll', onS, { passive: true }); addEventListener('resize', onS); onS(); }
+if (Film.still) { document.documentElement.classList.add('nofilm'); visit.at(1); }
+else { var onS = function () { var r = film.getBoundingClientRect(), t = -r.top / (r.height - innerHeight) * 4; visit.at(t / 4); var i = Math.max(0, Math.min(3, Math.floor(t))); steps.forEach(function (s, j) { s.classList.toggle('on', i === j); }); }; addEventListener('scroll', onS, { passive: true }); addEventListener('resize', onS); onS(); }
 
-// headline: letters cut out one by one, then they wobble with the film
-var letters = [], born = 0;
-function headline() {
-  var h = $('#h1'), t = h.getAttribute('data-' + lang), n = 0; h.setAttribute('aria-label', t);
-  h.innerHTML = (lang === 'zh' ? t.match(/[^，。]+[，。]?/g) : t.split(' ')).map(function (w) { return '<span class="w" aria-hidden="true">' + Array.from(w).map(function (c) { return '<i>' + c + '</i>'; }).join('') + '</span>'; }).join(' ');
-  letters = $$('i', h); born = Paper.still || Paper.paused ? -99 : 0; wobble(1);
-}
-function wobble(t) {
-  letters.forEach(function (el, i) { var a = Math.sin(i * 12.9 + (t >> 2) * 78.2) , age = born - i * .5; el.style.transform = age < 0 && born > -50 ? 'translateY(-40px) rotate(' + (a * 30) + 'deg)' : 'rotate(' + (a * 2.4).toFixed(1) + 'deg) translateY(' + (a * 1.6).toFixed(1) + 'px)'; el.style.opacity = age < 0 && born > -50 ? 0 : 1; });
-}
-document.addEventListener('paper:tick', function (e) { if (born < 60 && born > -50) { born++; wobble(e.detail); } else if (hero.on && e.detail % 4 === 0) wobble(e.detail); });
-
-var pb = $('#pause'); function pauseText() { pb.textContent = Paper.paused ? L(['Play animation', 'Main animasi', '播放动画']) : L(['Pause animation', 'Henti animasi', '暂停动画']); }
-pb.onclick = function () { Paper.pause(!Paper.paused); if (born > -50) { born = 99; wobble(1); } pauseText(); }; if (Paper.still) pb.hidden = true;
+var pb = $('#pause'); function pauseText() { pb.textContent = Film.paused ? L(['Play animation', 'Main animasi', '播放动画']) : L(['Pause animation', 'Henti animasi', '暂停动画']); }
+pb.onclick = function () { Film.pause(!Film.paused); pauseText(); }; if (Film.still) pb.hidden = true;
 
 // hours, days and times
 var HOURS = [[['Tuesday to Friday', 'Selasa hingga Jumaat', '星期二至五'], '11:00 – 20:00'], [['Saturday and Sunday', 'Sabtu dan Ahad', '星期六、日'], '10:00 – 20:00'], [['Monday', 'Isnin', '星期一'], ['Closed', 'Tutup', '休息']]];
@@ -85,11 +82,11 @@ $('#bookF').addEventListener('submit', function (e) {
 
 function setLang(l) {
   lang = l; document.documentElement.lang = l; try { localStorage.setItem('salon-lang', l); } catch (e) {}
-  $$('[data-en]').forEach(function (el) { if (el.id !== 'h1') el.innerHTML = el.getAttribute('data-' + l); });
+  $$('[data-en]').forEach(function (el) { el.innerHTML = el.getAttribute('data-' + l); });
   $$('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === l); });
-  $('#hero').setAttribute('aria-label', L(['Paper stop motion: a stylist cuts, perms and colours a woman\'s hair', 'Stop motion kertas: rambut seorang wanita digunting, dikeriting dan diwarnakan', '纸艺定格动画：为一位女士剪发、烫发、染发']));
-  $('#visitC').setAttribute('aria-label', L(['Paper model at each step of the visit', 'Model kertas pada setiap langkah lawatan', '每个步骤的纸模特']));
-  headline(); showLook(); pauseText(); checkDay();
+  $('#hero').setAttribute('aria-label', L(['Stop motion: a young woman has her long black hair cut, curled and coloured, then shows more looks', 'Stop motion: rambut panjang seorang wanita muda digunting, dikeriting dan diwarnakan, kemudian ditunjukkan gaya lain', '定格动画：一位女生的黑长发被剪短、卷烫、染色，再展示更多发型']));
+  $('#visitC').setAttribute('aria-label', L(['The model at each step of the visit', 'Model pada setiap langkah lawatan', '模特展示每个步骤']));
+  showLook(); pauseText(); checkDay();
 }
 $$('.lang button').forEach(function (b) { b.onclick = function () { setLang(b.dataset.l); }; });
 $('#yr').textContent = new Date().getFullYear();
