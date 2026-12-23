@@ -23,22 +23,22 @@ $('#svcSel').innerHTML = SERVICES.map(function (s) { return '<option value="' + 
 var TOOL = {
   cut: [['snip-r', 4], ['half', 5], ['snip-l', 5], ['bob', 6]], men: [['snip-l', 5, 2.1, .2, .57], ['snip-r', 5, 2.1, .85, .5]], kids: [['snip-r', 5, 2.4, .85, .5], ['half', 5, 2.1, .85, .55]],
   color: [['bob', 4], ['colour', 7], ['milktea', 6], ['wink', 4]], perm: [['rollers', 5], ['rollers2', 5], ['rollers', 4], ['copper', 8]],
-  straight: [['wave', 5], ['dryer', 5], ['long', 6], ['blink', 2], ['long', 4]], treat: [['long', 7, 1.9, .34, .8], ['hime', 7, 1.9, .66, .8]], wash: [['wash', 7], ['dryer', 7], ['bob', 5]]
+  straight: [['talk', 6], ['long', 6], ['blink', 2], ['long', 5]], treat: [['long', 7, 1.9, .34, .8], ['hime', 7, 1.9, .66, .8]], wash: [['wash', 7], ['dryer', 7], ['bob', 5]]
 };
 var FILM = [['long', 6], ['blink', 1], ['long', 3], ['talk', 6], ['long', 2], ['snip-r', 5], ['half', 6], ['snip-l', 6], ['bob', 7], ['rollers', 5], ['rollers2', 4], ['rollers', 3], ['dryer', 7], ['bob', 2], ['colour', 7], ['milktea', 6], ['wink', 4], ['milktea', 3],
   ['pixie', 4], ['layer', 4], ['copper', 4], ['wave', 4], ['hime', 5]];
 var VISIT = [['long', 5], ['talk', 9], ['long', 4], ['talk', 6], ['wash', 24], ['long', 2], ['snip-r', 7], ['half', 7], ['snip-l', 8], ['dryer', 14], ['bob', 10]];   // 24 ticks a step
 
-// looks: photo, name, how, price, film that leads to it
+// looks: photo, name, how, price, film that leads to it (only photos whose hair length and colour fit that look)
 var LOOKS = [
-  ['long', ['Long and straight', 'Panjang lurus', '黑长直'], ['Trim, light fringe and a gloss treatment', 'Trim, jambul nipis dan rawatan kilat', '修剪、空气刘海、光泽护理'], 188, [['dryer', 4], ['blink', 2]]],
-  ['hime', ['Hime cut', 'Potongan hime', '公主切'], ['Full fringe, cheek-length sides, blue-black', 'Jambul penuh, sisi paras pipi, biru kehitaman', '齐刘海、脸侧短发、蓝黑色'], 248, [['snip-r', 4], ['colour', 4]]],
+  ['long', ['Long and straight', 'Panjang lurus', '黑长直'], ['Trim, light fringe and a gloss treatment', 'Trim, jambul nipis dan rawatan kilat', '修剪、空气刘海、光泽护理'], 188, [['talk', 5], ['long', 2], ['blink', 2]]],
+  ['hime', ['Hime cut', 'Potongan hime', '公主切'], ['Full fringe, cheek-length sides, blue-black', 'Jambul penuh, sisi paras pipi, biru kehitaman', '齐刘海、脸侧短发、蓝黑色'], 248, [['long', 4], ['snip-r', 5]]],
   ['bob', ['Clean bob', 'Bob kemas', '利落波波头'], ['One-length cut and blow-dry', 'Potongan sama paras dan blow', '齐长剪发加吹整'], 68, [['snip-r', 4], ['half', 4], ['snip-l', 4]]],
-  ['pixie', ['Soft pixie', 'Pixie lembut', '柔软短发'], ['Short cut in dark chocolate', 'Potongan pendek, coklat gelap', '短发配深巧克力色'], 248, [['snip-r', 3], ['snip-l', 4], ['colour', 4]]],
-  ['milktea', ['Milk tea bob', 'Bob milk tea', '奶茶色波波头'], ['C-curl bob, bleach and ash beige colour', 'Bob C-curl, bleach dan warna ash beige', 'C 卷波波头，漂发加灰米色'], 398, [['colour', 5], ['dryer', 4], ['wink', 4]]],
-  ['layer', ['Layered flick', 'Layer melentik', '外翘层次'], ['Shoulder-length layers, warm chocolate', 'Layer paras bahu, coklat hangat', '齐肩层次，暖巧克力色'], 248, [['snip-r', 4], ['colour', 4], ['dryer', 4]]],
-  ['wave', ['Big S-waves', 'Ombak S besar', '大波浪'], ['Long digital perm in rose brown', 'Digital perm panjang, coklat ros', '长发热烫，玫瑰棕'], 458, [['rollers', 4], ['rollers2', 4], ['dryer', 4]]],
-  ['copper', ['Hippie perm', 'Hippie perm', '嬉皮卷'], ['Small curls in bright copper', 'Keriting halus, warna tembaga terang', '小卷配亮铜橘色'], 458, [['colour', 4], ['rollers', 4], ['rollers2', 4]]]
+  ['pixie', ['Soft pixie', 'Pixie lembut', '柔软短发'], ['Short cut in dark chocolate', 'Potongan pendek, coklat gelap', '短发配深巧克力色'], 248, [['snip-r', 3], ['half', 3], ['snip-l', 4], ['bob', 4]]],
+  ['milktea', ['Milk tea bob', 'Bob milk tea', '奶茶色波波头'], ['C-curl bob, bleach and ash beige colour', 'Bob C-curl, bleach dan warna ash beige', 'C 卷波波头，漂发加灰米色'], 398, [['bob', 4], ['colour', 6], ['milktea', 4], ['wink', 4]]],
+  ['layer', ['Layered flick', 'Layer melentik', '外翘层次'], ['Shoulder-length layers, warm chocolate', 'Layer paras bahu, coklat hangat', '齐肩层次，暖巧克力色'], 248, [['long', 4], ['snip-r', 5]]],
+  ['wave', ['Big S-waves', 'Ombak S besar', '大波浪'], ['Long digital perm in rose brown', 'Digital perm panjang, coklat ros', '长发热烫，玫瑰棕'], 458, [['long', 3], ['rollers', 5], ['rollers2', 4]]],
+  ['copper', ['Hippie perm', 'Hippie perm', '嬉皮卷'], ['Small curls in bright copper', 'Keriting halus, warna tembaga terang', '小卷配亮铜橘色'], 458, [['long', 3], ['rollers', 5], ['rollers2', 4]]]
 ];
 var cur = LOOKS[4];
 $('#looks').innerHTML = LOOKS.map(function (l) { return '<button type="button" data-k="' + l[0] + '"><span class="th"><img src="photos/' + l[0] + '.webp" alt="" loading="lazy" width="960" height="1116" data-mz-nowm></span><i' + tr(l[1]) + '></i></button>'; }).join('');
